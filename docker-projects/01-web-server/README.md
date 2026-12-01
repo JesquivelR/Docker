@@ -5,16 +5,16 @@ Servidor web estático: una imagen de Nginx que sirve una página HTML propia. S
 ## Arquitectura
 
 ```
-navegador --> localhost:8080 --> contenedor nginx-server (puerto 80) --> /usr/share/nginx/html/index.html
+navegador --> localhost:8080 --> contenedor nginx-server (puerto 8080) --> /usr/share/nginx/html/index.html
 ```
 
 ## Estructura
 
 ```
 01-web-server/
-├── Dockerfile           # Imagen basada en Nginx con la página copiada
+├── Dockerfile           # Imagen de Nginx sin privilegios (usuario no root) con la página copiada
 ├── index.html           # Página que sirve el contenedor
-└── docker-compose.yml   # Servicio nginx-server, puerto 8080 del host al 80 del contenedor
+└── docker-compose.yml   # Servicio nginx-server, puerto 8080 del host al 8080 del contenedor
 ```
 
 ## Requisitos

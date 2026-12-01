@@ -21,7 +21,7 @@ cliente (curl) --> flask_app (puerto 4000) --> flask_db (PostgreSQL, puerto 5432
 ├── app.py               # Aplicación Flask: modelos y rutas
 ├── diagrams/            # Diagrama entidad-relación
 ├── docker-compose.yml   # Servicios flask_app y flask_db
-├── Dockerfile           # Imagen de la aplicación
+├── Dockerfile           # Imagen multi-stage, usuario no root y gunicorn
 └── requirements.txt     # Dependencias de Python
 ```
 

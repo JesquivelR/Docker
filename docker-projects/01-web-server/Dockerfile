@@ -1,8 +1,12 @@
-# Nginx oficial Image
-FROM nginx:latest
+# Imagen de Nginx sin privilegios, con la versión fijada
+FROM nginxinc/nginx-unprivileged:1.27.3-alpine
 
-# Copy the HTML file to the Nginx root directory
-COPY index.html /usr/share/nginx/html/index.html
+# El contenido se copia con el usuario nginx como propietario
+COPY --chown=nginx:nginx index.html /usr/share/nginx/html/index.html
 
-# Expose the 80 port for the web server
-EXPOSE 80
+# Esta imagen escucha en el puerto 8080 y corre como usuario no root
+EXPOSE 8080
+USER nginx
+
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+  CMD wget -q -O /dev/null http://127.0.0.1:8080/ || exit 1
