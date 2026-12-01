@@ -1,177 +1,114 @@
-# CRUD Application with Flask and Docker 🐳
+# API CRUD con Flask, PostgreSQL y Docker
 
-This project demonstrates how to build a simple **CRUD web application** using **Flask** as the web framework and **PostgreSQL** as the database. Docker is used to containerize the application, making it portable and easy to deploy.
+API REST hecha con Flask que administra propietarios y vehículos sobre PostgreSQL. La aplicación y la base de datos corren en contenedores levantados con Docker Compose.
 
----
+## Arquitectura
 
-## 📝 Project Overview
+```
+cliente (curl) --> flask_app (puerto 4000) --> flask_db (PostgreSQL, puerto 5432)
+                                                  |
+                                           volumen pgdata
+```
 
-The purpose of this project is to:
-- Understand how to create a RESTful API using Flask.
-- Learn how to connect Flask with a PostgreSQL database.
-- Use Docker and Docker Compose for efficient application deployment.
+- `flask_app`: aplicación Flask construida desde el `Dockerfile` local.
+- `flask_db`: PostgreSQL con los datos guardados en el volumen `pgdata`.
+- La aplicación recibe la cadena de conexión por la variable de entorno `DB_URL`.
 
----
+## Estructura
 
-## 🚀 Getting Started
+```
+02-crud-docker-flask/
+├── app.py               # Aplicación Flask: modelos y rutas
+├── diagrams/            # Diagrama entidad-relación
+├── docker-compose.yml   # Servicios flask_app y flask_db
+├── Dockerfile           # Imagen de la aplicación
+└── requirements.txt     # Dependencias de Python
+```
 
-Follow these steps to set up and run the project on your local machine.
+## Requisitos
 
-### Prerequisites
-- Docker and Docker Compose installed. [Get Docker here](https://www.docker.com/).
-- Basic knowledge of Python, Docker, Postgres, and REST APIs.
+- Docker Engine 24 o superior.
+- Docker Compose v2.
+- `curl` para probar los endpoints.
 
-### Steps to Run
+## Cómo ejecutarlo
 
-1. **Clone the Repository:**
+1. Entra a la carpeta del proyecto:
    ```bash
-   git clone https://github.com/JesquivelR/Docker.git
    cd docker-projects/02-crud-docker-flask
    ```
-2. **Run the Project with Docker Compose:**
-    ```bash
-    docker-compose build
-    docker-compose up
-    ```
-3. **Access the Application:**
-Open your browser and navigate to: `http://localhost:4000`
+2. Construye y levanta los servicios:
+   ```bash
+   docker compose up -d --build
+   ```
+3. Comprueba que responde:
+   ```bash
+   curl http://localhost:4000/test
+   ```
+4. Para detenerlo (con `-v` también se borran los datos):
+   ```bash
+   docker compose down
+   ```
 
-4. **Stop the Application:**
-    ```bash
-    docker-compose down
-    ```
----
+## Endpoints
 
-## 📂 Project Structure
+| Método | Ruta | Descripción |
+|--------|------|-------------|
+| POST | `/owners` | Crea un propietario |
+| GET | `/owners/<id>` | Consulta un propietario |
+| POST | `/vehicles` | Crea un vehículo asociado a un propietario |
+| GET | `/vehicles` | Lista los vehículos |
+| PUT | `/vehicles/<id>` | Actualiza un vehículo |
+| DELETE | `/vehicles/<id>` | Elimina un vehículo |
+| GET | `/test` | Verifica que la aplicación responde |
 
-    02-crud-docker-flask/
-    ├── app.py               # Main Flask application file
-    ├── diagrams/            # Diagrams directory
-    ├── docker-compose.yml   # Docker Compose configuration
-    ├── Dockerfile           # Docker image setup
-    └── requirements.txt     # Python dependencies
+## Ejemplos con curl
 
----
+Crear un propietario:
 
-## 🌟 Features
-- **CRUD Operations:** Manage entities like Owners and Vehicles.
-- **PostgreSQL Integration:** Reliable and efficient database.
-- **RESTful API:** Simplified communication with endpoints.
-- **Dockerized Environment:** Easy to run and deploy.
+```bash
+curl -X POST http://localhost:4000/owners \
+  -H "Content-Type: application/json" \
+  -d '{"name": "Ana Demo", "email": "ana@example.com"}'
+```
 
----
+Crear un vehículo:
 
-## 🔧 API Endpoints
-### Endpoints
-- **Owners** (`/owners`)
-    - **POST** `/owners`: Add a new owner.
-    - **GET** `/owners/<id>`: Retrieve an owner's details.
+```bash
+curl -X POST http://localhost:4000/vehicles \
+  -H "Content-Type: application/json" \
+  -d '{"brand": "Toyota", "model": "Corolla", "year": 2020,
+       "specifications": {"color": "rojo", "engine": "hibrido"}, "owner_id": 1}'
+```
 
-- **Vehicles** (`/vehicles`)
-    - **POST** `/vehicles`: Add a new vehicle.
-    - **GET** `/vehicles`: List all vehicles.
-    - **PUT** `/vehicles/<id>`: Update a vehicle's details.
-    - **DELETE** `/vehicles/<id>`: Delete a vehicle.
+Listar vehículos:
 
-### Interact with the API using `curl`
+```bash
+curl http://localhost:4000/vehicles
+```
 
-1. **Create an Owner**
+Actualizar un vehículo:
 
-    To create a new **Owner**, you can send a `POST` request with the data in JSON format:
+```bash
+curl -X PUT http://localhost:4000/vehicles/1 \
+  -H "Content-Type: application/json" \
+  -d '{"brand": "Honda", "model": "Civic", "year": 2022,
+       "specifications": {"color": "azul", "engine": "gasolina"}}'
+```
 
-    ```bash
-    curl -X POST http://localhost:4000/owners \
-    -H "Content-Type: application/json" \
-    -d '{
-    "name": "Jorge Esquivel",
-    "email": "jesquivelr@example.com"
-    }'
-    ```
+Eliminar un vehículo:
 
-2. **Create a Vehicle**
+```bash
+curl -X DELETE http://localhost:4000/vehicles/1
+```
 
-    To add a Vehicle associated with an existing Owner, use the following `POST` command:
+## Modelo de datos
 
-    ```bash
-    curl -X POST http://localhost:4000/vehicles \
-    -H "Content-Type: application/json" \
-    -d '{
-    "brand": "Toyota",
-    "model": "Corolla",
-    "year": 2020,
-    "specifications": {"color": "red", "engine": "hybrid"},
-    "owner_id": 1
-    }'
-    ```
+![Diagrama entidad-relación](./diagrams/Entity%20Relationship%20Diagram.jpg)
 
-3. **View Existing Vehicles**
+- `Owner`: `id`, `name`, `email`. Un propietario puede tener varios vehículos.
+- `Vehicle`: `id`, `brand`, `model`, `year`, `specifications`, `owner_id`. Cada vehículo pertenece a un propietario.
 
-    To retrieve all Vehicles registered, execute:
+## Costos
 
-    ```bash
-    curl -X GET http://localhost:4000/vehicles
-    ```
-
-4. **Update a Vehicle**
-
-    If you need to update the details of a specific Vehicle, use the following `PUT` command:
-
-    ```bash
-    curl -X PUT http://localhost:4000/vehicles/1 \
-    -H "Content-Type: application/json" \
-    -d '{
-    "brand": "Honda",
-    "model": "Civic",
-    "year": 2022,
-    "specifications": {"color": "blue", "engine": "petrol"}
-    }'
-    ```
-
-5. **Delete a Vehicle**
-
-    To delete a Vehicle from the database, run a `DELETE` request:
-
-    ```bash
-    curl -X DELETE http://localhost:4000/vehicles/1
-    ```
-
----
-
-## 📊 Database Diagram (ERD)
-
-![img](./diagrams/Entity%20Relationship%20Diagram.jpg)
-
-### Diagram Explanation:
-1. **Owner Table**:
-    - Fields: `id`, `name`, `email`.
-    - A single owner can have multiple vehicles.
-
-2. **Vehicle Table**:
-    - Fields: `id`, `brand`, `model`, `year`, `specifications`, `owner_id`.
-    - Each vehicle belongs to one owner.
-
----
-
-## 🛠 How to Customize
-
-- Update the `app.py` file to modify application logic.
-- Edit `docker-compose.yml` to configure additional services.
-- Restart the project to apply changes:
-
-    ```bash
-    docker-compose down
-    docker-compose up --build
-    ```
-
----
-
-## 🤝 Contributing
-Contributions are welcome! Feel free to:
-- Open issues for bugs or feature requests.
-- Submit pull requests with improvements or additional features.
-
----
-
-## Author
-**Jorge Esquivel**  
-Find more of my projects on [GitHub](https://github.com/JesquivelR).
+Corre en local, sin costos de nube.
