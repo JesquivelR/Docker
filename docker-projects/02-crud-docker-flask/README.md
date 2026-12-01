@@ -12,7 +12,7 @@ cliente (curl) --> flask_app (puerto 4000) --> flask_db (PostgreSQL, puerto 5432
 
 - `flask_app`: aplicación Flask construida desde el `Dockerfile` local.
 - `flask_db`: PostgreSQL con los datos guardados en el volumen `pgdata`.
-- La aplicación recibe la cadena de conexión por la variable de entorno `DB_URL`.
+- La aplicación recibe la cadena de conexión por la variable de entorno `DB_URL`, que Compose arma con las variables de `.env` (ese archivo no se versiona; `.env.example` es la plantilla).
 
 ## Estructura
 
@@ -20,6 +20,7 @@ cliente (curl) --> flask_app (puerto 4000) --> flask_db (PostgreSQL, puerto 5432
 02-crud-docker-flask/
 ├── app.py               # Aplicación Flask: modelos y rutas
 ├── diagrams/            # Diagrama entidad-relación
+├── .env.example         # Plantilla de variables (copiar a .env)
 ├── docker-compose.yml   # Servicios flask_app y flask_db
 ├── Dockerfile           # Imagen multi-stage, usuario no root y gunicorn
 └── requirements.txt     # Dependencias de Python
@@ -37,15 +38,20 @@ cliente (curl) --> flask_app (puerto 4000) --> flask_db (PostgreSQL, puerto 5432
    ```bash
    cd docker-projects/02-crud-docker-flask
    ```
-2. Construye y levanta los servicios:
+2. Crea el archivo de variables a partir del ejemplo y cambia la contraseña:
+   ```bash
+   cp .env.example .env
+   ```
+3. Construye y levanta los servicios (la API espera a que PostgreSQL esté saludable):
    ```bash
    docker compose up -d --build
    ```
-3. Comprueba que responde:
+4. Comprueba que responde y que los healthchecks están en `healthy`:
    ```bash
    curl http://localhost:4000/test
+   docker compose ps
    ```
-4. Para detenerlo (con `-v` también se borran los datos):
+5. Para detenerlo (con `-v` también se borran los datos):
    ```bash
    docker compose down
    ```
