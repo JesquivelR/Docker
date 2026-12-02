@@ -1,5 +1,5 @@
 # Imagen de Nginx sin privilegios, con la versión fijada
-FROM nginxinc/nginx-unprivileged:1.27.3-alpine
+FROM nginxinc/nginx-unprivileged:1.30.6-alpine3.24
 
 # El contenido se copia con el usuario nginx como propietario
 COPY --chown=nginx:nginx index.html /usr/share/nginx/html/index.html
