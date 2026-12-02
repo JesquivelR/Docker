@@ -1,6 +1,12 @@
 # Imagen de Nginx sin privilegios, con la versión fijada
 FROM nginxinc/nginx-unprivileged:1.30.6-alpine3.24
 
+# Actualiza los paquetes de Alpine para incluir las correcciones de seguridad
+# publicadas después de construir la imagen base
+USER root
+RUN apk upgrade --no-cache
+USER nginx
+
 # El contenido se copia con el usuario nginx como propietario
 COPY --chown=nginx:nginx index.html /usr/share/nginx/html/index.html
 
