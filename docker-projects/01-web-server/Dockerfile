@@ -1,5 +1,5 @@
-# Imagen de Nginx sin privilegios, con la versión fijada
-FROM nginxinc/nginx-unprivileged:1.30.6-alpine3.24
+# Imagen de Nginx sin privilegios, con la versión fijada (rama principal, que ya incluye las correcciones de nginx)
+FROM nginxinc/nginx-unprivileged:1.31.7-alpine3.24
 
 # Actualiza los paquetes de Alpine para incluir las correcciones de seguridad
 # publicadas después de construir la imagen base
