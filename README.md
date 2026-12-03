@@ -1,51 +1,29 @@
-# Docker Projects 🐳
+# Proyectos con Docker
 
-Welcome to my Docker projects repository! Here you'll find a collection of projects I've developed using Docker, each with a unique purpose and diverse technologies.
+Colección de proyectos pequeños para practicar contenedores, Docker Compose y buenas prácticas de empaquetado. Cada proyecto vive en su propia carpeta con su README, su `Dockerfile` y su `docker-compose.yml`.
 
----
+## Proyectos
 
-## 📝 **Description**
+| Proyecto | Descripción | Tecnologías |
+|----------|-------------|-------------|
+| [01-web-server](./docker-projects/01-web-server) | Servidor web estático con una página HTML personalizada | Docker, Docker Compose, Nginx, HTML |
+| [02-crud-docker-flask](./docker-projects/02-crud-docker-flask) | API CRUD de propietarios y vehículos con base de datos relacional | Docker, Docker Compose, Flask, PostgreSQL |
 
-This repository aims to share and document projects related to **Docker** to:
-- Experiment with containers and orchestration tools.  
-- Develop practical skills in DevOps and infrastructure as code.  
-- Create solutions that can be reused by other developers.
+## Requisitos
 
-Each project includes its own directory with:
-- A `README.md` file to describe the project's purpose.  
-- Necessary files like `Dockerfile`, `docker-compose.yml`, and specific configurations.  
-- Instructions to run the project.  
+- Docker Engine 24 o superior.
+- Docker Compose v2 (el comando `docker compose`).
 
----
+## Cómo usar el repositorio
 
-## 📂 **Projects**
-
-### 📌 Project 1: [Deploying a Web Application with Docker](./docker-projects/01-web-server)
-- **Description:** A Docker-based web application using Nginx.  
-- **Technologies used:** Docker, Docker Compose, Nginx, HTML.  
-
-### 📌 Project 2: [CRUD Application with Flask and Docker](./docker-projects/02-crud-docker-flask/)
-- **Description:** A CRUD web application using Flask as the web framework and PostgreSQL as the database.   
-- **Technologies used:** Docker, Docker Compose, Flask, Postgres. 
-
-
-*(More projects will be added soon...)*
-
----
-
-## 🚀 **How to Use This Repository**
-
-1. Clone this repository:
+1. Clona el repositorio y entra a la carpeta del proyecto que quieras probar:
    ```bash
    git clone https://github.com/JesquivelR/Docker.git
-   cd docker-projects
-2. Explore the available projects inside the folder.
-3. Follow the specific instructions in each folder to run the project.
+   cd Docker/docker-projects/01-web-server
+   ```
+2. Sigue los pasos del README de cada proyecto.
+3. Al terminar, baja los contenedores con `docker compose down` (agrega `-v` si también quieres borrar los volúmenes).
 
----
+## Costos
 
-## 🛠 **Contributions**
-If you have ideas, suggestions, or improvements, feel free to open an Issue or submit a Pull Request. This repository is constantly evolving, and any contribution is welcome!
-
----
-## **Thank you for visiting this repository. I hope you find it useful! 🚢**
+Todo corre en la máquina local, así que no hay costos de nube.

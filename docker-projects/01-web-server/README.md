@@ -1,87 +1,54 @@
-# NGINX Web Server with Docker 🐳
+# Servidor web con Nginx y Docker
 
-This project demonstrates how to set up a simple yet visually appealing web server using **NGINX** and Docker. When you access the server, you'll be greeted with a custom HTML page showcasing a welcome message and information about the author.
+Servidor web estático: una imagen de Nginx que sirve una página HTML propia. Sirve como ejemplo mínimo para empaquetar contenido estático en un contenedor y publicarlo con Docker Compose.
 
----
+## Arquitectura
 
-## 📝 Project Overview
+```
+navegador --> localhost:8080 --> contenedor nginx-server (puerto 8080) --> /usr/share/nginx/html/index.html
+```
 
-The purpose of this project is to:
-- Learn the basics of deploying a web server using Docker and Docker Compose.
-- Experiment with NGINX as a lightweight web server.
-- Provide a customizable example for other developers.
+## Estructura
 
----
+```
+01-web-server/
+├── Dockerfile           # Imagen de Nginx sin privilegios (usuario no root) con la página copiada
+├── index.html           # Página que sirve el contenedor
+└── docker-compose.yml   # Servicio nginx-server, puerto 8080 del host al 8080 del contenedor
+```
 
-## 🚀 Getting Started
+## Requisitos
 
-Follow these steps to set up and run the project on your local machine.
+- Docker Engine 24 o superior.
+- Docker Compose v2.
 
----
+## Cómo ejecutarlo
 
-### Prerequisites
-- Docker and Docker Compose installed on your system. [Get Docker here](https://www.docker.com/).
-- Basic knowledge of Docker and Docker Compose commands.
-
----
-
-### Steps to Run
-
-1. **Clone the Repository:**
+1. Entra a la carpeta del proyecto:
    ```bash
-   git clone https://github.com/JesquivelR/Docker.git
    cd docker-projects/01-web-server
-    ```
+   ```
+2. Construye la imagen y levanta el servicio:
+   ```bash
+   docker compose up -d --build
+   ```
+3. Abre `http://localhost:8080` en el navegador o prueba desde la terminal:
+   ```bash
+   curl -I http://localhost:8080
+   ```
+4. Para detenerlo:
+   ```bash
+   docker compose down
+   ```
 
-2. **Run the Project with Docker Compose:**
-    ```bash
-    docker-compose up -d
-    ```
-3. **Access the Web Server:**
+## Cómo personalizarlo
 
-    Open your browser and navigate to: http://localhost:8080
+Edita `index.html` y vuelve a construir la imagen:
 
-4. **Stop the Server:**
+```bash
+docker compose up -d --build
+```
 
-    ```bash
-    docker-compose down
-    ```
+## Costos
 
----
-
-## 📂 Project Structure
-
-    01-web-server/
-    ├── Dockerfile           # Docker configuration file
-    ├── index.html           # Custom HTML page displayed by the server
-    └── docker-compose.yml   # Docker Compose file
-
----
-
-## 🌟 Features
-
-- **NGINX-based Web Server:** Lightweight and efficient.
-- **Custom Welcome Page:** Beautifully styled HTML page with a personalized message.
-- **Dockerized with Compose:** Easy to run, manage, and scale.
-
----
-
-## 🛠 How to Customize
-
-- To modify the welcome page, edit the `index.html` file.
-- Restart the project to apply changes:
-
-    ```bash
-    docker-compose down
-    docker-compose up -d
-    ```
----
-
-## 🤝 Contributing
-Contributions are welcome! Feel free to:
-- Open issues for bugs or feature requests.
-- Submit pull requests with improvements or additional features.
-
-## Author
-**Jorge Esquivel**  
-Find more of my projects on [GitHub](https://github.com/JesquivelR).
+Corre en local, sin costos de nube.

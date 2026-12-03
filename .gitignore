@@ -45,3 +45,6 @@ venv/
 __pycache__/
 *.pyc
 *.pyo
+
+# El ejemplo de variables sí se versiona
+!.env.example
